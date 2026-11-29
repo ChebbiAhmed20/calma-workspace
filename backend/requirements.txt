@@ -1,0 +1,14 @@
+# App
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+SQLAlchemy==2.1.9
+PyMySQL==1.2.4
+cryptography==50.0.2  # MySQL 8 default auth (caching_sha2_password) needs it
+pydantic-settings==2.16.3
+email-validator==2.4.0
+pwdlib[argon2]==0.4.2
+
+# Dev / tests
+pytest==9.2.0
+httpx==0.29.0
+ruff==0.17.6
