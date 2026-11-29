@@ -7,19 +7,24 @@ SQL schema: [`database/schema.sql`](database/schema.sql)
 ![Relational Tables Diagram](docs/Diagramme%20ER%20avec%20cardinalit%C3%A9s%20actualis%C3%A9es.png)
 
 ### Tables
-- **`user`**: Core user accounts (name, email, password, phone, role).
+- **`user`**: Core user accounts (name, email, password, phone, role: manager, tracking agent, payment agent or client).
 - **`client`**: Client profile linked to `user` (client type).
-- **`manager` / `tracking_agent` / `payment_agent`**: Role-specific tables linked to `user`.
-- **`salle`**: Available rooms (name, type, capacity).
+- **`salle`**: Available rooms (name, type, capacity, hourly and daily rate).
+- **`equipment`** / **`salle_equipment`**: Equipment catalogue and which rooms have it.
 - **`reservation`**: Room bookings by clients (date, time slot, people count, billing mode, price, status).
-- **`payment`**: Payment records tied to a reservation and client (amount, method, status, receipt).
+- **`reservation_participant`**: Extra client accounts linked to a group reservation.
+- **`payment`**: Payment for a reservation, recorded by a payment agent (amount, method, status, receipt).
+
+Max reservation duration and buffer time are center-wide values in the backend config (480 min and 15 min by default).
 
 ### Relationships
-- `user` → `client` / `manager` / `tracking_agent` / `payment_agent`: `1` to `0..1` role profile.
+- `user` → `client`: `1` to `0..1` client profile.
 - `client` → `reservation`: `1` to `0..*` bookings.
 - `salle` → `reservation`: `1` to `0..*` bookings.
+- `salle` ↔ `equipment`: `0..*` to `0..*` (via `salle_equipment`).
+- `reservation` ↔ `client`: `0..*` to `0..*` participants (via `reservation_participant`).
 - `reservation` → `payment`: `1` to `0..1` payment.
-- `client` → `payment`: `1` to `0..*` payments.
+- `user` (payment agent) → `payment`: `1` to `0..*` recorded payments.
 
 ---
 
