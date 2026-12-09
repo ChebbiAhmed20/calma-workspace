@@ -24,3 +24,13 @@ Thumbs.db
 
 # Course brief (not project code)
 /Projet scrum*.pdf
+
+# Playwright
+frontend/test-results/
+frontend/playwright-report/
+frontend/e2e/screenshots/
+
+# Uploaded room photos (backend/uploads)
+backend/uploads/
+# Saved payment receipts (backend/receipts)
+backend/receipts/

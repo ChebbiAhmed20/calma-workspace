@@ -32,8 +32,10 @@ class User(Base):
     phone: Mapped[str | None] = mapped_column(String(20))
     role: Mapped[Role] = mapped_column(Enum(Role))
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    email_verified_at: Mapped[datetime | None] = mapped_column(default=None)
 
     client: Mapped["Client | None"] = relationship(back_populates="user")
+    verification: Mapped["EmailVerification | None"] = relationship(cascade="all, delete-orphan")
 
 
 class Client(Base):
@@ -45,3 +47,17 @@ class Client(Base):
     profil: Mapped[Profil] = mapped_column(Enum(Profil))
 
     user: Mapped[User] = relationship(back_populates="client")
+
+
+class EmailVerification(Base):
+    """The pending 6-digit code of a user who has not verified their email yet."""
+
+    __tablename__ = "email_verification"
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("user.id", ondelete="CASCADE"), primary_key=True
+    )
+    code_hash: Mapped[str] = mapped_column(String(255))  # the code itself is never stored
+    expires_at: Mapped[datetime]
+    sent_at: Mapped[datetime]
+    attempts: Mapped[int] = mapped_column(default=0)

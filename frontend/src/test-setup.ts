@@ -1,6 +1,9 @@
 import '@testing-library/jest-dom/vitest'
-import { cleanup } from '@testing-library/react'
+import { cleanup, configure } from '@testing-library/react'
 import { afterEach, vi } from 'vitest'
+
+// The whole suite runs in parallel; the first render of a page can take over a second.
+configure({ asyncUtilTimeout: 3000 })
 
 afterEach(() => {
   cleanup()
@@ -25,3 +28,10 @@ window.ResizeObserver ??= class {
   unobserve() {}
   disconnect() {}
 }
+
+// Mantine's Select scrolls the chosen option into view when its list opens.
+Element.prototype.scrollIntoView ??= () => {}
+
+// jsdom has no object URLs; the photo picker previews the chosen file with one.
+URL.createObjectURL ??= () => 'blob:preview'
+URL.revokeObjectURL ??= () => {}

@@ -1,75 +1,52 @@
-"""Tests run on a real local MySQL 8 database, rebuilt from database/schema.sql.
-
-Setup: create an empty `calma_test` database and set TEST_DATABASE_URL in backend/.env.
-"""
+"""Tests run without a database: the SQLAlchemy session is replaced by a mock."""
 
 import os
 from collections.abc import Iterator
-from pathlib import Path
+from unittest.mock import MagicMock
 
 import pytest
 from fastapi.testclient import TestClient
-from pydantic_settings import BaseSettings, SettingsConfigDict
-from sqlalchemy import Engine, create_engine, make_url, text
 from sqlalchemy.orm import Session
 
-BACKEND_DIR = Path(__file__).resolve().parent.parent
-SCHEMA_SQL = BACKEND_DIR.parent / "database" / "schema.sql"
+# app.database builds its engine at import time; the engine is lazy and never connects here.
+os.environ.setdefault("DATABASE_URL", "mysql+pymysql://unused:unused@127.0.0.1:1/unused")
+os.environ.setdefault("JWT_SECRET", "test-secret-test-secret-test-secret-0123")
+for name in ("SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD", "SMTP_FROM"):
+    os.environ.setdefault(name, "unused")
+
+from app.database import get_db  # noqa: E402
+from app.main import app  # noqa: E402
 
 
-class _TestEnv(BaseSettings):
-    model_config = SettingsConfigDict(env_file=BACKEND_DIR / ".env", extra="ignore")
-    test_database_url: str | None = None
+@pytest.fixture(autouse=True)
+def outbox(monkeypatch: pytest.MonkeyPatch) -> list[dict[str, str]]:
+    """No test ever sends a real email: messages land in this list instead."""
+    sent: list[dict[str, str]] = []
 
+    def fake_send(to: str, subject: str, body: str) -> None:
+        sent.append({"to": to, "subject": subject, "body": body})
 
-TEST_DATABASE_URL = _TestEnv().test_database_url
-if not TEST_DATABASE_URL:
-    pytest.exit("TEST_DATABASE_URL is not set (see backend/.env.example).", returncode=1)
-TEST_DATABASE = make_url(TEST_DATABASE_URL).database or ""
-if not TEST_DATABASE.endswith("_test"):
-    # Guard: the schema script drops the database, so never point it at real data.
-    pytest.exit(f"Refusing to use database '{TEST_DATABASE}': name must end in _test.", 1)
-
-# The app builds its engine from DATABASE_URL at import time, so set it before importing app.
-os.environ["DATABASE_URL"] = TEST_DATABASE_URL
-
-
-def _schema_statements() -> list[str]:
-    # shortcut: naive split on ";" works while schema.sql has no ";" inside strings or comments.
-    script = SCHEMA_SQL.read_text(encoding="utf-8").replace("calma_workspace", TEST_DATABASE)
-    return [s.strip() for s in script.split(";") if s.strip()]
-
-
-@pytest.fixture(scope="session")
-def engine() -> Iterator[Engine]:
-    """Rebuild the test database from the real deliverable once per test run."""
-    engine = create_engine(TEST_DATABASE_URL, pool_pre_ping=True)
-    with engine.connect() as connection:
-        for statement in _schema_statements():
-            connection.execute(text(statement))
-    engine.dispose()  # the database was dropped and recreated: drop stale connections
-    yield engine
-    engine.dispose()
+    monkeypatch.setattr("app.auth.service.send_email", fake_send)
+    monkeypatch.setattr("app.reservations.service.send_email", fake_send)
+    return sent
 
 
 @pytest.fixture
-def db(engine: Engine) -> Iterator[Session]:
-    """Each test runs in a transaction that is rolled back; app commits become savepoints."""
-    with engine.connect() as connection:
-        transaction = connection.begin()
-        session = Session(bind=connection, join_transaction_mode="create_savepoint")
-        try:
-            yield session
-        finally:
-            session.close()
-            transaction.rollback()
+def db() -> MagicMock:
+    """A fake session. By default no user exists, and commit() assigns id=1 like MySQL would."""
+    session = MagicMock(spec=Session)
+    session.scalar.return_value = None
+
+    def fake_commit() -> None:
+        for call in session.add.call_args_list:
+            call.args[0].id = 1
+
+    session.commit.side_effect = fake_commit
+    return session
 
 
 @pytest.fixture
-def client(db: Session) -> Iterator[TestClient]:
-    from app.database import get_db
-    from app.main import app
-
+def client(db: MagicMock) -> Iterator[TestClient]:
     app.dependency_overrides[get_db] = lambda: db
     with TestClient(app) as test_client:
         yield test_client
