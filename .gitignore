@@ -1,0 +1,36 @@
+# Secrets
+.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.ruff_cache/
+.pytest_cache/
+.coverage
+
+# Node
+node_modules/
+dist/
+coverage/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Course brief (not project code)
+/Projet scrum*.pdf
+
+# Playwright
+frontend/test-results/
+frontend/playwright-report/
+frontend/e2e/screenshots/
+
+# Uploaded room photos (backend/uploads)
+backend/uploads/
+# Saved payment receipts (backend/receipts)
+backend/receipts/

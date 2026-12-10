@@ -1,0 +1,602 @@
+/* Global styles and the few tokens Mantine's theme does not cover. */
+
+:root {
+  --calma-page: #ffffff;
+  --calma-mist: var(--mantine-color-gray-1);
+  --calma-border: var(--mantine-color-gray-2);
+  --calma-text-muted: var(--mantine-color-gray-6);
+  --calma-ink: var(--mantine-color-gray-9);
+  --calma-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body {
+  background: var(--calma-page);
+  color: var(--calma-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.005em;
+}
+
+::selection {
+  background: var(--mantine-color-blue-1);
+  color: var(--calma-ink);
+}
+
+/* Tight, confident headings. */
+h1,
+h2,
+h3,
+.calma-tight {
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Times, prices and counts line up. */
+.calma-num {
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+/* --- Top bar ----------------------------------------------------------------- */
+
+.calma-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgb(255 255 255 / 0.92);
+  backdrop-filter: saturate(1.6) blur(12px);
+  border-bottom: 1px solid var(--calma-border);
+}
+.calma-navlink {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: var(--mantine-color-gray-7);
+  font-weight: 500;
+  font-size: var(--mantine-font-size-md);
+  text-decoration: none;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+}
+.calma-navlink:hover {
+  color: var(--calma-ink);
+  background: var(--calma-mist);
+}
+.calma-navlink:focus-visible {
+  outline: 2px solid var(--mantine-color-blue-6);
+  outline-offset: 2px;
+}
+.calma-navlink[aria-current='page'] {
+  color: var(--calma-ink);
+  background: var(--calma-mist);
+}
+
+/* --- Search pill (Explorer) ----------------------------------------------------- */
+
+.calma-searchpill {
+  display: grid;
+  grid-template-columns: 1.35fr 0.8fr 0.8fr 0.9fr auto;
+  align-items: center;
+  border: 1px solid var(--calma-border);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--mantine-shadow-md);
+  padding: 6px 6px 6px 8px;
+}
+.calma-searchpill .calma-seg {
+  padding: 4px 18px;
+  border-right: 1px solid var(--calma-border);
+  min-width: 0;
+}
+.calma-searchpill .calma-seg:nth-last-child(2) {
+  border-right: 0;
+}
+.calma-searchpill .mantine-InputWrapper-label {
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 600;
+  color: var(--calma-ink);
+  padding-left: 0;
+}
+.calma-searchpill .mantine-Input-input {
+  border: 0;
+  background: transparent;
+  padding-left: 0;
+  height: 26px;
+  min-height: 26px;
+  font-size: var(--mantine-font-size-md);
+  color: var(--mantine-color-gray-7);
+}
+.calma-searchpill .mantine-InputWrapper-error {
+  font-size: 12px;
+}
+
+/* --- Type tabs (Explorer) -------------------------------------------------------- */
+
+.calma-typetab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px 10px;
+  border-bottom: 2px solid transparent;
+  color: var(--mantine-color-gray-6);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 500;
+  transition:
+    color 160ms ease-out,
+    border-color 160ms ease-out;
+}
+.calma-typetab:hover {
+  color: var(--calma-ink);
+  border-bottom-color: var(--mantine-color-gray-3);
+}
+.calma-typetab[aria-pressed='true'] {
+  color: var(--calma-ink);
+  border-bottom-color: var(--calma-ink);
+}
+
+/* --- Room cards ------------------------------------------------------------------ */
+
+.calma-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--mantine-radius-lg);
+}
+.calma-card-link:focus-visible {
+  outline: 2px solid var(--mantine-color-blue-6);
+  outline-offset: 4px;
+}
+.calma-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--mantine-radius-lg);
+  background: var(--calma-mist);
+}
+.calma-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition:
+    opacity 300ms ease-out,
+    transform 600ms var(--calma-ease);
+}
+.calma-photo img[data-loaded] {
+  opacity: 1;
+}
+.calma-card-link:hover .calma-photo img {
+  transform: scale(1.03);
+}
+.calma-chip {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100% - 24px);
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(27 28 31 / 0.14);
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 600;
+  color: var(--calma-ink);
+  white-space: nowrap;
+}
+.calma-chip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: currentColor;
+}
+.calma-closed-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  border-radius: var(--mantine-radius-lg);
+  background: rgb(17 18 20 / 58%);
+  color: var(--mantine-color-white);
+  font-size: 1.15rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Table rows that open a page. */
+.calma-row-link {
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+.calma-row-link:hover {
+  background: var(--mantine-color-gray-0);
+}
+
+/* --- Day bar (room page) ---------------------------------------------------------- */
+
+.calma-daybar {
+  display: grid;
+  gap: 4px;
+}
+.calma-daybar > span {
+  height: 44px;
+  border-radius: 10px;
+  background: var(--mantine-color-blue-0);
+}
+.calma-daybar > span[data-busy] {
+  background: repeating-linear-gradient(135deg, var(--mantine-color-gray-2) 0 6px, var(--mantine-color-gray-1) 6px 12px);
+}
+.calma-daybar > span[data-chosen] {
+  background: var(--mantine-color-blue-6);
+}
+.calma-daybar > span[data-chosen][data-busy] {
+  background: var(--mantine-color-red-6);
+}
+.calma-daybar > span[data-past] {
+  opacity: 0.45;
+}
+
+/* --- Panels and quiet surfaces ---------------------------------------------------- */
+
+.calma-panel {
+  background: #fff;
+  border: 1px solid var(--calma-border);
+  border-radius: var(--mantine-radius-lg);
+}
+.calma-booking {
+  background: #fff;
+  border: 1px solid var(--calma-border);
+  border-radius: var(--mantine-radius-xl);
+  box-shadow: var(--mantine-shadow-lg);
+}
+
+/* Grouped fields in the booking card (Airbnb-style box). */
+.calma-fieldbox {
+  border: 1px solid var(--mantine-color-gray-3);
+  border-radius: var(--mantine-radius-md);
+  overflow: hidden;
+}
+.calma-fieldbox > * + * {
+  border-top: 1px solid var(--mantine-color-gray-3);
+}
+.calma-fieldbox .calma-fieldrow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.calma-fieldbox .calma-fieldrow > * + * {
+  border-left: 1px solid var(--mantine-color-gray-3);
+}
+.calma-fieldbox .calma-field {
+  padding: 8px 14px 6px;
+}
+.calma-fieldbox .mantine-InputWrapper-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--calma-ink);
+}
+.calma-fieldbox .mantine-Input-input {
+  border: 0;
+  padding-left: 0;
+  height: 28px;
+  min-height: 28px;
+  background: transparent;
+  font-size: var(--mantine-font-size-md);
+}
+.calma-fieldbox .mantine-InputWrapper-error {
+  font-size: 12px;
+}
+
+/* Primary buttons press in a little. */
+.mantine-Button-root:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Loading placeholders shimmer instead of pulsing. */
+.mantine-Skeleton-root::after {
+  animation: calma-shimmer 1.4s linear infinite;
+  background: linear-gradient(100deg, var(--mantine-color-gray-1) 30%, var(--mantine-color-gray-0) 50%, var(--mantine-color-gray-1) 70%);
+  background-size: 200% 100%;
+}
+@keyframes calma-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* One page-load moment: content rises in once. */
+.calma-rise {
+  animation: calma-rise 420ms var(--calma-ease) both;
+}
+@keyframes calma-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scrollbars in the palette. */
+* {
+  scrollbar-color: var(--mantine-color-gray-3) transparent;
+}
+
+/* Time fields sit flush with the other values in the search pill and booking card. */
+.calma-searchpill .mantine-TimePicker-fieldsGroup,
+.calma-fieldbox .mantine-TimePicker-fieldsGroup {
+  padding-left: 0;
+}
+.calma-searchpill .mantine-TimePicker-fieldsGroup,
+.calma-fieldbox .mantine-TimePicker-fieldsGroup {
+  gap: 0;
+}
+.calma-searchpill .mantine-TimePicker-field,
+.calma-fieldbox .mantine-TimePicker-field {
+  padding: 0;
+  width: 2ch;
+  font-size: var(--mantine-font-size-md);
+}
+
+/* Room facts under the photo: four quiet columns. */
+.calma-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 24px 0;
+}
+.calma-stats > * + * {
+  border-left: 1px solid var(--calma-border);
+  padding-left: 20px;
+}
+
+/* Manager dashboard ------------------------------------------------------------------ */
+.calma-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.calma-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.calma-kpis > * {
+  padding: 22px 24px;
+}
+.calma-kpis > * + * {
+  border-left: 1px solid var(--calma-border);
+}
+.calma-meter {
+  height: 6px;
+  border-radius: 9px;
+  background: var(--calma-mist);
+  margin: 12px 0 8px;
+  overflow: hidden;
+}
+.calma-meter i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--calma-ink);
+}
+
+/* Status colours of the timeline blocks and their legend. */
+[data-status='CONFIRMED'],
+[data-status='COMPLETED'] {
+  --st-bg: var(--mantine-color-green-0);
+  --st-fg: var(--mantine-color-green-9);
+  --st-bar: var(--mantine-color-green-6);
+}
+[data-status='PENDING'] {
+  --st-bg: var(--mantine-color-amber-0);
+  --st-fg: var(--mantine-color-amber-9);
+  --st-bar: var(--mantine-color-amber-6);
+}
+.calma-key::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+  vertical-align: -1px;
+  background: var(--st-bg);
+  border: 1px solid var(--st-bar);
+}
+
+.calma-tl {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+.calma-tl-hours {
+  position: relative;
+  height: 24px;
+  font-size: 12px;
+  color: var(--calma-text-muted);
+}
+.calma-tl-hours span {
+  position: absolute;
+  padding-left: 6px;
+  border-left: 1px solid var(--calma-border);
+  line-height: 24px;
+}
+.calma-tl-room {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  height: 64px;
+  min-width: 0;
+  padding-right: 12px;
+  border-top: 1px solid var(--calma-border);
+}
+.calma-tl-lane {
+  position: relative;
+  height: 64px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--calma-border);
+  background-image: linear-gradient(90deg, var(--calma-border) 1px, transparent 1px);
+}
+.calma-tl-now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--mantine-color-blue-6);
+}
+.calma-tl-block {
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  min-width: 6px;
+  padding: 6px 10px;
+  overflow: hidden;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: var(--st-bg);
+  color: var(--st-fg);
+  border: 1px solid var(--st-bar);
+}
+.calma-tl-block b {
+  display: block;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.calma-arrivals {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.calma-arrivals li {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+}
+.calma-arrivals li + li {
+  border-top: 1px solid var(--calma-border);
+}
+
+.calma-week-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+.calma-week {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 14px;
+  min-height: 170px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.calma-week li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--calma-text-muted);
+}
+.calma-week em {
+  font-style: normal;
+  font-size: 12px;
+}
+.calma-week i {
+  flex: none;
+  width: 100%;
+  max-width: 44px;
+  border-radius: 8px;
+  background: var(--mantine-color-gray-3);
+}
+.calma-week li[aria-current] {
+  color: var(--calma-ink);
+  font-weight: 600;
+}
+.calma-week li[aria-current] i {
+  background: var(--calma-ink);
+}
+
+/* ---- Payment desk (CW-18) and receipt (CW-19) ---- */
+.calma-kv {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 8px 12px;
+  margin: 0;
+  font-size: var(--mantine-font-size-sm);
+}
+.calma-kv dt {
+  color: var(--mantine-color-dimmed);
+}
+.calma-kv dd {
+  margin: 0;
+}
+.calma-receipt {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--calma-border);
+  border-radius: var(--mantine-radius-sm);
+  padding: 48px 52px;
+}
+/* Printing a receipt keeps only the receipt. */
+@media print {
+  .calma-topbar,
+  .calma-noprint {
+    display: none !important;
+  }
+  .calma-receipt {
+    border: 0;
+    padding: 0;
+  }
+}
+
+/* ---- Day planning (CW-20): clickable timeline blocks ---- */
+.calma-tl-hit {
+  all: unset;
+  position: absolute;
+  inset: 0;
+  padding: 6px 10px;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.calma-tl-hit:focus-visible {
+  outline: 2px solid var(--mantine-color-blue-6);
+  outline-offset: 1px;
+}
+.calma-tl-block[data-selected] {
+  outline: 2px solid var(--mantine-color-blue-6);
+  outline-offset: 1px;
+}
