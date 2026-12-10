@@ -16,22 +16,23 @@ export const overlaps = (start: number, end: number, otherStart: number, otherEn
 export type Status =
   | { kind: 'free'; until: string; allDay: boolean }
   | { kind: 'busy'; until: string }
-  | { kind: 'closed' }
+  | { kind: 'closed'; until?: string }
 
 /**
  * A room's state at minute `at` of a day, from its busy slots and the opening hours.
- * `at` before opening counts as opening time (a future day is looked at from the morning).
+ * Before opening, report the time the centre opens; after closing, it stays closed for today.
  */
 export function roomStatus(busy: BusySlot[], at: number, opening: number, closing: number): Status {
-  const now = Math.max(at, opening)
-  if (now >= closing) return { kind: 'closed' }
+  if (at < opening) return { kind: 'closed', until: toTime(opening) }
+  if (at >= closing) return { kind: 'closed' }
+  const now = at
   const slots = busy.map((b) => [toMinutes(b.start_time), toMinutes(b.end_time)]).sort((a, b) => a[0] - b[0])
   const current = slots.find(([s, e]) => s <= now && now < e)
   if (current) {
     // Back-to-back bookings: busy until the last one in the chain ends.
     let until = current[1]
     for (const [s, e] of slots) if (s <= until && e > until) until = e
-    return until >= closing ? { kind: 'closed' } : { kind: 'busy', until: toTime(until) }
+    return { kind: 'busy', until: toTime(until) }
   }
   const next = slots.find(([s]) => s > now)
   const until = next ? next[0] : closing

@@ -22,10 +22,16 @@ const today = () => dayjs().format('YYYY-MM-DD')
 const nowMinutes = () => dayjs().hour() * 60 + dayjs().minute()
 const longDay = (d: string) => dayjs(d).locale('fr').format('dddd D MMMM')
 
-type Chip = { label: string; color: string }
+type Chip = { label: string; color: string; closed?: boolean }
 
 function chipFor(status: Status): Chip {
-  if (status.kind === 'closed') return { label: 'Complet pour aujourd’hui', color: 'var(--mantine-color-gray-5)' }
+  if (status.kind === 'closed') {
+    return {
+      label: 'Fermé',
+      color: 'var(--mantine-color-gray-5)',
+      closed: true,
+    }
+  }
   if (status.kind === 'busy') return { label: `Occupée jusqu’à ${status.until}`, color: 'var(--mantine-color-amber-6)' }
   return {
     label: status.allDay ? 'Libre toute la journée' : `Libre jusqu’à ${status.until}`,
@@ -38,12 +44,16 @@ function RoomCard({ salle, chip, query }: { salle: Salle; chip?: Chip; query: Av
     <Link to={`/salles/${salle.id}${carry(query)}`} className="calma-card-link" aria-label={salle.name}>
       <div style={{ position: 'relative' }}>
         <RoomPhoto salle={salle} style={{ aspectRatio: '20 / 19' }} />
-        {chip && (
+        {chip?.closed ? (
+          <div className="calma-closed-overlay" role="status">
+            Fermé
+          </div>
+        ) : chip ? (
           <span className="calma-chip" style={{ color: chip.color }}>
             <i />
             <span style={{ color: 'var(--calma-ink)' }}>{chip.label}</span>
           </span>
-        )}
+        ) : null}
       </div>
       <Stack gap={2} mt={12}>
         <Group justify="space-between" wrap="nowrap" gap="xs">

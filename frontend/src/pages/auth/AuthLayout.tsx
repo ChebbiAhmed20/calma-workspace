@@ -1,4 +1,4 @@
-import { Box, Center, Stack, Text, Title } from '@mantine/core'
+import { Anchor, Box, Center, Stack, Text, Title } from '@mantine/core'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { LogoMark } from '../../components/Logo'
@@ -9,7 +9,7 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
     <Center mih="100vh" px="lg" py={56}>
       <Box w="100%" maw={420} className="calma-rise">
         <Stack gap={18} align="center" ta="center" mb={32}>
-          <Link to="/login" aria-label="Calma">
+          <Link to="/" aria-label="Calma, accueil">
             <LogoMark size={44} />
           </Link>
           <Stack gap={6}>
@@ -20,6 +20,11 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
           </Stack>
         </Stack>
         {children}
+        <Text ta="center" mt="xl" fz="sm">
+          <Anchor component={Link} to="/" c="dimmed" underline="hover">
+            ← Retour à l’accueil
+          </Anchor>
+        </Text>
       </Box>
     </Center>
   )

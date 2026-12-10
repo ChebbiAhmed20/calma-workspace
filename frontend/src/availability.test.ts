@@ -6,8 +6,8 @@ const OPEN = toMinutes('08:00')
 const CLOSE = toMinutes('20:00')
 
 describe('roomStatus', () => {
-  it('is free all day with no bookings, seen from the morning', () => {
-    expect(roomStatus([], toMinutes('06:00'), OPEN, CLOSE)).toEqual({ kind: 'free', until: '20:00', allDay: true })
+  it('is closed before opening and reports when it opens', () => {
+    expect(roomStatus([], toMinutes('06:00'), OPEN, CLOSE)).toEqual({ kind: 'closed', until: '08:00' })
   })
 
   it('is free until the next booking', () => {
@@ -23,9 +23,12 @@ describe('roomStatus', () => {
     expect(roomStatus(busy, toMinutes('10:15'), OPEN, CLOSE)).toEqual({ kind: 'busy', until: '12:30' })
   })
 
-  it('is closed after closing time or when booked until closing', () => {
+  it('is closed after closing time and shows a booking that lasts until closing as busy', () => {
     expect(roomStatus([], toMinutes('20:00'), OPEN, CLOSE)).toEqual({ kind: 'closed' })
-    expect(roomStatus([slot('18:00:00', '20:00:00')], toMinutes('19:00'), OPEN, CLOSE)).toEqual({ kind: 'closed' })
+    expect(roomStatus([slot('18:00:00', '20:00:00')], toMinutes('19:00'), OPEN, CLOSE)).toEqual({
+      kind: 'busy',
+      until: '20:00',
+    })
   })
 })
 

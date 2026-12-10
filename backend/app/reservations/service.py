@@ -10,7 +10,7 @@ from collections.abc import Sequence
 from datetime import date, datetime, time, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.auth.models import Client, User
@@ -173,19 +173,35 @@ def _involves(user_id: int):  # noqa: ANN202 (a SQLAlchemy condition)
 
 
 def my_reservations(
-    db: Session, user_id: int, today: date, scope: str = "upcoming"
+    db: Session, user_id: int, today: date | datetime, scope: str = "upcoming"
 ) -> Sequence[Reservation]:
     """Bookings the user organizes or takes part in.
-    upcoming: not cancelled, from today, soonest first. past: not cancelled, before today,
-    latest first. cancelled: every cancelled one, latest first."""
+    When given a datetime, upcoming/past also split today's bookings by their end time.
+    A date keeps the legacy day-only behaviour for callers without a clock value."""
     if scope == "cancelled":
         when = [Reservation.status == ReservationStatus.CANCELLED]
     else:
+        day = today.date() if isinstance(today, datetime) else today
+        if isinstance(today, datetime):
+            same_day = Reservation.reservation_date == day
+            ends_after_now = Reservation.end_time > today.time()
+            date_scope = (
+                or_(Reservation.reservation_date > day, and_(same_day, ends_after_now))
+                if scope == "upcoming"
+                else or_(
+                    Reservation.reservation_date < day,
+                    and_(same_day, Reservation.end_time <= today.time()),
+                )
+            )
+        else:
+            date_scope = (
+                Reservation.reservation_date >= day
+                if scope == "upcoming"
+                else Reservation.reservation_date < day
+            )
         when = [
             Reservation.status != ReservationStatus.CANCELLED,
-            Reservation.reservation_date >= today
-            if scope == "upcoming"
-            else Reservation.reservation_date < today,
+            date_scope,
         ]
     order = (Reservation.reservation_date, Reservation.start_time)
     if scope != "upcoming":

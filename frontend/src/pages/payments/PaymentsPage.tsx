@@ -188,7 +188,7 @@ export function PaymentsPage() {
           <Button variant="default" px={10} aria-label="Jour suivant" onClick={() => shift(1)}>
             <IconChevronRight size={16} />
           </Button>
-          <Text fw={600} fz="lg" ml={6} aria-live="polite">
+          <Text fw={600} fz="lg" ml={6} miw={210} aria-live="polite">
             {longDay(date)}
           </Text>
         </Group>
@@ -237,7 +237,7 @@ export function PaymentsPage() {
                   </Table.Td>
                   <Table.Td ta="right">
                     {!paid && (
-                      <Button variant="default" size="xs" onClick={() => setTarget(r)} aria-label={`Encaisser la réservation ${r.id}`}>
+                      <Button size="sm" onClick={() => setTarget(r)} aria-label={`Encaisser la réservation ${r.id}`}>
                         Encaisser
                       </Button>
                     )}

@@ -200,6 +200,19 @@ a {
   flex: none;
   background: currentColor;
 }
+.calma-closed-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  border-radius: var(--mantine-radius-lg);
+  background: rgb(17 18 20 / 58%);
+  color: var(--mantine-color-white);
+  font-size: 1.15rem;
+  font-weight: 600;
+  pointer-events: none;
+}
 
 /* Table rows that open a page. */
 .calma-row-link {

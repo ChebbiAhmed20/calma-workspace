@@ -121,7 +121,7 @@ def my_reservations(
                 "participants": [p.user for p in r.participants],
             }
         )
-        for r in service.my_reservations(db, user.id, date.today(), scope)
+        for r in service.my_reservations(db, user.id, datetime.now(), scope)
     ]
 
 

@@ -62,8 +62,8 @@ export function RoomDrawer({ opened, onClose, salle, equipment, onSaved }: Props
     validate: {
       name: (v) => hasLength({ min: 1, max: 100 }, 'Nom requis (100 caractères max.)')(v.trim()),
       type: isNotEmpty('Choisissez un type'),
-      capacity: (v) =>
-        Number.isInteger(Number(v)) && Number(v) >= 1 && Number(v) <= 10000
+      capacity: (v, values) =>
+        values.type === 'INDIVIDUAL' || (Number.isInteger(Number(v)) && Number(v) >= 1 && Number(v) <= 10000)
           ? null
           : 'Capacité entre 1 et 10 000',
       hourly_rate: rate,
@@ -76,7 +76,7 @@ export function RoomDrawer({ opened, onClose, salle, equipment, onSaved }: Props
     const data = {
       name: values.name.trim(),
       type: values.type!,
-      capacity: Number(values.capacity),
+      capacity: values.type === 'INDIVIDUAL' ? 1 : Number(values.capacity),
       hourly_rate: String(values.hourly_rate),
       daily_rate: String(values.daily_rate),
       equipment_ids: values.equipment_ids.map(Number),
@@ -126,17 +126,23 @@ export function RoomDrawer({ opened, onClose, salle, equipment, onSaved }: Props
             data={options(SALLE_TYPE_LABELS)}
             allowDeselect={false}
             {...form.getInputProps('type')}
+            onChange={(value) => {
+              form.setFieldValue('type', value)
+              if (value === 'INDIVIDUAL') form.setFieldValue('capacity', 1)
+            }}
           />
-          <NumberInput
-            label="Capacité"
-            description="Nombre maximum de personnes"
-            withAsterisk
-            min={1}
-            max={10000}
-            allowDecimal={false}
-            allowNegative={false}
-            {...form.getInputProps('capacity')}
-          />
+          {form.values.type !== 'INDIVIDUAL' && (
+            <NumberInput
+              label="Capacité"
+              description="Nombre maximum de personnes"
+              withAsterisk
+              min={1}
+              max={10000}
+              allowDecimal={false}
+              allowNegative={false}
+              {...form.getInputProps('capacity')}
+            />
+          )}
           <SimpleGrid cols={2} spacing="md">
             <NumberInput
               label="Tarif horaire"

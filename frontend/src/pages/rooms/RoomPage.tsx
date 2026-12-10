@@ -239,16 +239,27 @@ function BookingCard({
             />
           </div>
           <div className="calma-field">
-            <NumberInput
-              label="Personnes"
-              min={1}
-              max={salle.capacity}
-              allowDecimal={false}
-              allowNegative={false}
-              hideControls
-              value={booking.people}
-              onChange={(v) => set({ people: v })}
-            />
+            {salle.type === 'INDIVIDUAL' ? (
+              <>
+                <Text fz={11.5} fw={600} c="gray.9">
+                  Personnes
+                </Text>
+                <Text fz="md" c="gray.7" lh="28px">
+                  1 personne
+                </Text>
+              </>
+            ) : (
+              <NumberInput
+                label="Personnes"
+                min={1}
+                max={salle.capacity}
+                allowDecimal={false}
+                allowNegative={false}
+                hideControls
+                value={booking.people}
+                onChange={(v) => set({ people: v })}
+              />
+            )}
           </div>
         </div>
         <div className="calma-fieldrow">

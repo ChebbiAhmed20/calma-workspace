@@ -12,7 +12,18 @@ CREATE TABLE `user` (
     password_hash VARCHAR(255) NOT NULL,
     phone         VARCHAR(20),
     role          ENUM('MANAGER','TRACKING_AGENT','PAYMENT_AGENT','CLIENT') NOT NULL,
-    created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    email_verified_at DATETIME NULL  -- NULL until the 6-digit code is confirmed
+);
+
+-- Pending email code of an unverified user (deleted once verified). The code is stored hashed.
+CREATE TABLE email_verification (
+    user_id    INT PRIMARY KEY,
+    code_hash  VARCHAR(255) NOT NULL,
+    expires_at DATETIME NOT NULL,
+    sent_at    DATETIME NOT NULL,
+    attempts   INT NOT NULL DEFAULT 0,
+    FOREIGN KEY (user_id) REFERENCES `user`(id) ON DELETE CASCADE
 );
 
 CREATE TABLE client (
@@ -28,6 +39,7 @@ CREATE TABLE salle (
     capacity    INT NOT NULL,
     hourly_rate DECIMAL(10,2) NOT NULL,
     daily_rate  DECIMAL(10,2) NOT NULL,
+    photo_url   VARCHAR(500) NULL,               -- link to the room's photo, set by the manager
     CHECK (capacity > 0),
     CHECK (hourly_rate >= 0 AND daily_rate >= 0)
 );
@@ -82,7 +94,8 @@ CREATE TABLE payment (
     method         ENUM('ONLINE_CARD','CASH','TRANSFER') NOT NULL DEFAULT 'CASH',
     status         ENUM('PENDING','PAID','REFUNDED') NOT NULL DEFAULT 'PENDING',
     paid_at        DATETIME NULL,
-    receipt_number VARCHAR(30) NULL UNIQUE,
+    receipt_number VARCHAR(30) NULL UNIQUE,     -- generated with the receipt (US 4.3)
+    receipt_path   VARCHAR(255) NULL,           -- the saved receipt file (US 4.3)
     created_at     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CHECK (amount > 0),
     FOREIGN KEY (reservation_id) REFERENCES reservation(id),

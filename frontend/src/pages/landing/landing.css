@@ -1,0 +1,619 @@
+/* Art-directed landing page styles — tonal rhythm built on Calma tokens. */
+
+.calma-landing {
+  position: relative;
+  background: var(--calma-page);
+  color: var(--calma-ink);
+  overflow-x: clip;
+}
+
+.calma-landing-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-inline: 40px;
+}
+
+/* --- Scroll-aware Header ----------------------------------------------------- */
+
+.calma-landing-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  height: 72px;
+  transition:
+    background-color 240ms var(--calma-ease),
+    border-color 240ms var(--calma-ease),
+    backdrop-filter 240ms var(--calma-ease);
+  border-bottom: 1px solid transparent;
+}
+
+.calma-landing-header[data-scrolled='false'] {
+  background: linear-gradient(180deg, rgb(27 28 31 / 0.56) 0%, rgb(27 28 31 / 0) 100%);
+  color: #ffffff;
+}
+
+.calma-landing-header[data-scrolled='true'] {
+  background: rgb(255 255 255 / 0.92);
+  backdrop-filter: saturate(1.6) blur(14px);
+  border-bottom-color: var(--calma-border);
+  color: var(--calma-ink);
+}
+
+.calma-landing-navlink {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font-size: var(--mantine-font-size-md);
+  font-weight: 500;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.calma-landing-header[data-scrolled='false'] .calma-landing-navlink:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.calma-landing-header[data-scrolled='true'] .calma-landing-navlink:hover {
+  background: var(--calma-mist);
+}
+
+.calma-landing-navlink:focus-visible {
+  outline: 2px solid var(--mantine-color-blue-6);
+  outline-offset: 2px;
+}
+
+/* --- Full-Bleed Architectural Hero ------------------------------------------- */
+
+.calma-hero-canvas {
+  position: relative;
+  min-height: min(860px, 100svh);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--calma-ink);
+  color: #ffffff;
+  overflow: hidden;
+  padding-top: 108px;
+}
+
+.calma-hero-bg {
+  position: absolute;
+  inset: -4% 0;
+  width: 100%;
+  height: 108%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.calma-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 22% 35%, rgb(27 28 31 / 0.38) 0%, transparent 62%),
+    linear-gradient(
+      180deg,
+      rgb(27 28 31 / 0.58) 0%,
+      rgb(27 28 31 / 0.42) 45%,
+      rgb(27 28 31 / 0.84) 88%,
+      rgb(27 28 31 / 0.94) 100%
+    );
+  pointer-events: none;
+}
+
+.calma-hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 44px;
+}
+
+.calma-hero-display {
+  font-size: clamp(2.65rem, 5.2vw, 4.35rem);
+  line-height: 1.01;
+  letter-spacing: -0.042em;
+  font-weight: 600;
+  text-wrap: balance;
+  color: #ffffff;
+}
+
+/* Integrated Search Pill in Hero */
+.calma-hero-pill {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr 0.85fr 0.9fr auto;
+  align-items: center;
+  background: rgb(255 255 255 / 0.97);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 999px;
+  padding: 8px 8px 8px 24px;
+  box-shadow: 0 24px 60px -16px rgb(0 0 0 / 0.45);
+  color: var(--calma-ink);
+  max-width: 880px;
+}
+
+.calma-hero-pill-seg {
+  padding: 4px 16px 4px 0;
+  min-width: 0;
+}
+
+.calma-hero-pill-seg + .calma-hero-pill-seg {
+  padding-left: 16px;
+  border-left: 1px solid var(--calma-border);
+}
+
+.calma-hero-bottombar {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+  background: rgb(27 28 31 / 0.45);
+  backdrop-filter: blur(12px);
+}
+
+/* --- Tonal Bands ------------------------------------------------------------- */
+
+.calma-band-stone {
+  background: #f6f5f2;
+  color: var(--calma-ink);
+  padding-block: 104px;
+}
+
+.calma-band-ink {
+  position: relative;
+  background: var(--calma-ink);
+  color: #ffffff;
+  padding-block: 104px;
+  overflow: clip;
+}
+
+.calma-band-ink::before {
+  content: '';
+  position: absolute;
+  top: -180px;
+  right: -120px;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(10 95 199 / 0.24) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.calma-band-white {
+  background: #ffffff;
+  color: var(--calma-ink);
+  padding-block: 104px;
+}
+
+/* --- Space Showcase (on Warm Stone, no boxed panel) -------------------------- */
+
+.calma-space-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  background: #e9e7e1;
+  border-radius: 999px;
+}
+
+.calma-space-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mantine-color-gray-7);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  z-index: 1;
+  transition: color 180ms ease;
+}
+
+.calma-space-pill[aria-selected='true'] {
+  color: var(--calma-ink);
+  font-weight: 600;
+}
+
+.calma-space-pill:focus-visible {
+  outline: 2px solid var(--mantine-color-blue-6);
+  outline-offset: 2px;
+}
+
+.calma-space-pill-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: var(--mantine-shadow-xs);
+  z-index: -1;
+}
+
+.calma-space-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.calma-space-photo-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #e9e7e1;
+  aspect-ratio: 16 / 11;
+  box-shadow: 0 28px 64px -24px rgb(27 28 31 / 0.22);
+}
+
+.calma-space-photo-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.calma-space-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(27 28 31 / 0.14) 0%, transparent 40%, rgb(27 28 31 / 0.72) 100%);
+  pointer-events: none;
+}
+
+.calma-space-photo-caption {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 24px;
+  color: #ffffff;
+}
+
+.calma-space-thumb {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  padding: 0;
+  background: #e9e7e1;
+  cursor: pointer;
+  aspect-ratio: 16 / 10;
+  transition:
+    transform 220ms var(--calma-ease),
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+
+.calma-space-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--calma-ease);
+}
+
+.calma-space-thumb:hover img {
+  transform: scale(1.06);
+}
+
+.calma-space-thumb[data-active='true'] {
+  border-color: var(--mantine-color-blue-6);
+}
+
+.calma-space-thumb[data-active='false'] {
+  opacity: 0.65;
+}
+
+.calma-space-thumb[data-active='false']:hover {
+  opacity: 1;
+}
+
+/* --- Workflow Story (on Deep Ink) -------------------------------------------- */
+
+.calma-story-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.calma-story-step {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-left: 2px solid rgb(255 255 255 / 0.16);
+  padding: 20px 0 20px 24px;
+  cursor: pointer;
+  color: #ffffff;
+  transition: border-color 200ms ease;
+}
+
+.calma-story-step:hover {
+  border-left-color: rgb(255 255 255 / 0.45);
+}
+
+.calma-story-step[aria-current='step'] {
+  border-left-color: var(--mantine-color-blue-5);
+}
+
+.calma-story-step:focus-visible {
+  outline: 2px solid var(--mantine-color-blue-4);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.calma-story-stage {
+  position: sticky;
+  top: 104px;
+  border-radius: 26px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(255 255 255 / 0.05);
+  padding: 24px;
+}
+
+.calma-stage-card {
+  background: #ffffff;
+  color: var(--calma-ink);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 28px 60px -20px rgb(0 0 0 / 0.5);
+}
+
+/* --- Audience & Daily Rhythm (White + Sea Wash) ------------------------------ */
+
+.calma-audience-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.calma-audience-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  min-height: 480px;
+  background: var(--calma-ink);
+  color: #ffffff;
+}
+
+.calma-audience-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.78;
+}
+
+.calma-audience-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(27 28 31 / 0.2) 0%, rgb(27 28 31 / 0.58) 50%, rgb(27 28 31 / 0.94) 100%);
+}
+
+.calma-audience-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.calma-profile-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.calma-profile-chip:hover {
+  background: rgb(255 255 255 / 0.24);
+}
+
+.calma-profile-chip[aria-pressed='true'] {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--calma-ink);
+  font-weight: 600;
+}
+
+.calma-wash-panel {
+  border-radius: 26px;
+  background: var(--mantine-color-blue-0);
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.calma-staff-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--calma-border);
+}
+
+.calma-staff-item {
+  padding-right: 28px;
+}
+
+.calma-staff-item + .calma-staff-item {
+  padding-left: 28px;
+  border-left: 1px solid var(--calma-border);
+}
+
+/* --- Unified Dark Closing + Footer ------------------------------------------- */
+
+.calma-closing-canvas {
+  position: relative;
+  background: var(--calma-ink);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.calma-closing-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.24;
+}
+
+.calma-closing-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 75% 35%, rgb(10 95 199 / 0.36) 0%, transparent 56%),
+    linear-gradient(180deg, rgb(27 28 31 / 0.78) 0%, rgb(27 28 31 / 0.94) 100%);
+}
+
+/* --- Responsive Helpers ------------------------------------------------------ */
+
+.calma-landing-desktop-only {
+  display: flex;
+}
+
+.calma-landing-mobile-only {
+  display: none;
+}
+
+/* --- Tablet (<= 1024px) ------------------------------------------------------ */
+
+@media (max-width: 1024px) {
+  .calma-landing-container {
+    padding-inline: 28px;
+  }
+
+  .calma-hero-pill {
+    grid-template-columns: 1fr 1fr;
+    border-radius: 22px;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .calma-hero-pill-seg,
+  .calma-hero-pill-seg + .calma-hero-pill-seg {
+    padding: 4px 0;
+    border-left: 0;
+  }
+
+  .calma-hero-pill > a {
+    grid-column: 1 / -1;
+  }
+
+  .calma-space-stage,
+  .calma-story-grid,
+  .calma-audience-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .calma-story-stage {
+    position: static;
+  }
+
+  .calma-audience-photo {
+    min-height: 400px;
+  }
+
+  .calma-staff-strip {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .calma-staff-item,
+  .calma-staff-item + .calma-staff-item {
+    padding: 0;
+    border-left: 0;
+  }
+
+  .calma-staff-item + .calma-staff-item {
+    padding-top: 24px;
+    border-top: 1px solid var(--calma-border);
+  }
+}
+
+/* --- Mobile (<= 720px) ------------------------------------------------------- */
+
+@media (max-width: 720px) {
+  .calma-landing-container {
+    padding-inline: 20px;
+  }
+
+  .calma-landing-desktop-only {
+    display: none;
+  }
+
+  .calma-landing-mobile-only {
+    display: inline-flex;
+  }
+
+  .calma-band-stone,
+  .calma-band-ink,
+  .calma-band-white {
+    padding-block: 68px;
+  }
+
+  .calma-hero-canvas {
+    min-height: auto;
+    padding-top: 96px;
+  }
+
+  .calma-hero-pill {
+    grid-template-columns: 1fr;
+  }
+
+  .calma-space-pills {
+    width: 100%;
+    border-radius: 18px;
+  }
+
+  .calma-space-pill {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 12px;
+  }
+
+  .calma-space-photo-card {
+    border-radius: 20px;
+  }
+
+  .calma-story-stage {
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  .calma-stage-card {
+    padding: 18px;
+  }
+
+  .calma-audience-content,
+  .calma-wash-panel {
+    padding: 24px;
+  }
+}

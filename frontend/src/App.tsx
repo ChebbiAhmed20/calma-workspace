@@ -1,11 +1,13 @@
+import { Center, Loader } from '@mantine/core'
 import { Navigate, Route, Routes } from 'react-router-dom'
-import { AuthProvider, RequireAuth, RoleHome } from './auth'
+import { AuthProvider, homeFor, RequireAuth, useAuth } from './auth'
 import { AppLayout } from './components/AppLayout'
 import { Login } from './pages/auth/Login'
 import { Register } from './pages/auth/Register'
 import { VerifyEmail } from './pages/auth/VerifyEmail'
 import { DashboardPage } from './pages/dashboard/DashboardPage'
 import { ExplorePage } from './pages/explore/ExplorePage'
+import { LandingPage } from './pages/landing/LandingPage'
 import { NotFound } from './pages/NotFound'
 import { PaymentsPage } from './pages/payments/PaymentsPage'
 import { PlanningPage } from './pages/planning/PlanningPage'
@@ -14,10 +16,23 @@ import { MyReservationsPage } from './pages/reservations/MyReservationsPage'
 import { RoomPage } from './pages/rooms/RoomPage'
 import { RoomsPage } from './pages/rooms/RoomsPage'
 
+function HomeRoute() {
+  const { user, loading } = useAuth()
+  if (loading) {
+    return (
+      <Center h="100vh">
+        <Loader size="sm" aria-label="Chargement" />
+      </Center>
+    )
+  }
+  return user ? <Navigate to={homeFor(user.role)} replace /> : <LandingPage />
+}
+
 export default function App() {
   return (
     <AuthProvider>
       <Routes>
+        <Route path="/" element={<HomeRoute />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/verifier" element={<VerifyEmail />} />
@@ -30,7 +45,6 @@ export default function App() {
             </RequireAuth>
           }
         >
-          <Route path="/" element={<RoleHome />} />
           {/* Old address of the search page. */}
           <Route path="/recherche" element={<Navigate to="/explorer" replace />} />
           <Route path="/explorer" element={<ExplorePage />} />
